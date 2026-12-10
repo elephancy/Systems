@@ -20,12 +20,12 @@ export function RouteMetadata() {
       metadata[location.pathname as keyof typeof metadata] ??
       (isShared
         ? {
-            title: "Shared scenario — SystemForge",
+            title: "Shared scenario — Systems",
             description: "Open a shared scenario in the Lab.",
           }
         : {
-            title: "Page not found — SystemForge",
-            description: "This SystemForge page does not exist.",
+            title: "Page not found — Systems",
+            description: "This Systems page does not exist.",
           });
     const canonicalUrl = `${window.location.origin}${location.pathname}`;
     document.title = route.title;

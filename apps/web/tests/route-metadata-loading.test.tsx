@@ -28,7 +28,7 @@ it("sets the canonical while a directly opened route is still loading", async ()
     </MemoryRouter>,
   );
   expect(await screen.findByText("Loading lab")).toBeTruthy();
-  await waitFor(() => expect(document.title).toBe("Lab — SystemForge"));
+  await waitFor(() => expect(document.title).toBe("Lab — Systems"));
   expect(
     document.head.querySelector('link[rel="canonical"]')?.getAttribute("href"),
   ).toBe(`${window.location.origin}/lab`);
@@ -48,5 +48,5 @@ it("sets noindex while a shared scenario is still loading", async () => {
         ?.getAttribute("content"),
     ).toBe("noindex,follow"),
   );
-  expect(document.title).toBe("Shared scenario — SystemForge");
+  expect(document.title).toBe("Shared scenario — Systems");
 });
