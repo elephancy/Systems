@@ -65,7 +65,7 @@ const requireHealthy = async (path) => {
 const requireWebShell = async () => {
   const response = await fetchWithTimeout(`${webOrigin}/`);
   const body = await response.text();
-  if (!response.ok || !body.includes("SystemForge"))
+  if (!response.ok || !body.includes("Systems"))
     throw new Error(
       `The local-capable web shell failed during overload smoke with ${response.status}.`,
     );
