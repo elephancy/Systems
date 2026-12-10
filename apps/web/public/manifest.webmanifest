@@ -1,6 +1,6 @@
 {
-  "name": "SystemForge",
-  "short_name": "SystemForge",
+  "name": "Systems",
+  "short_name": "Systems",
   "description": "Build a topology, run workloads and failures, and trace bottlenecks in your browser.",
   "start_url": "/lab",
   "display": "standalone",

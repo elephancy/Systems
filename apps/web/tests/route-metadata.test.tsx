@@ -36,7 +36,7 @@ describe("route metadata", () => {
           ?.getAttribute("content"),
       ).toBe("index,follow"),
     );
-    expect(document.title).toBe("Lab — SystemForge");
+    expect(document.title).toBe("Lab — Systems");
     const canonicals = document.head.querySelectorAll('link[rel="canonical"]');
     expect(canonicals).toHaveLength(1);
     expect(canonicals[0]?.getAttribute("href")).toBe(
@@ -75,7 +75,7 @@ describe("route metadata", () => {
       </MemoryRouter>,
     );
     await waitFor(() =>
-      expect(document.title).toBe("Create a scenario — SystemForge"),
+      expect(document.title).toBe("Create a scenario — Systems"),
     );
     expect(
       document.head.querySelectorAll('link[rel="canonical"]'),
@@ -104,7 +104,7 @@ describe("route metadata", () => {
           ?.getAttribute("content"),
       ).toBe("noindex,follow"),
     );
-    expect(document.title).toBe("Shared scenario — SystemForge");
+    expect(document.title).toBe("Shared scenario — Systems");
   });
 
   it("does not mislabel nested unknown paths as shared scenarios", async () => {

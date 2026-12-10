@@ -71,7 +71,7 @@ const web = createServer((_request, response) => {
     "cloudflare-cdn-cache-control",
     "public, max-age=300, stale-while-revalidate=60, stale-if-error=86400",
   );
-  response.end("<!doctype html><title>SystemForge</title>");
+  response.end("<!doctype html><title>Systems</title>");
 });
 
 const [apiOrigin, webOrigin] = await Promise.all([listen(api), listen(web)]);
