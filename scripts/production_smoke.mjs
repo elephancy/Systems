@@ -109,12 +109,12 @@ if (
   throw new Error("The Cloudflare stale-shell cache policy was not active.");
 
 for (const [path, title] of [
-  ["/", "SystemForge — Test distributed systems in your browser"],
-  ["/lab", "Lab — SystemForge"],
-  ["/custom", "Create a scenario — SystemForge"],
-  ["/interview", "Prepare an interview — SystemForge"],
-  ["/replay", "Replay a run — SystemForge"],
-  ["/decisions", "Decision workbench — SystemForge"],
+  ["/", "Systems — Test distributed systems in your browser"],
+  ["/lab", "Lab — Systems"],
+  ["/custom", "Create a scenario — Systems"],
+  ["/interview", "Prepare an interview — Systems"],
+  ["/replay", "Replay a run — Systems"],
+  ["/decisions", "Decision workbench — Systems"],
 ]) {
   const page = await request(`${webOrigin}${path}`);
   if (
