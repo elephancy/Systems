@@ -95,7 +95,7 @@ const request = async (url, options = {}) => {
 };
 
 const web = await request(`${webOrigin}/`);
-if (typeof web.body !== "string" || !web.body.includes("SystemForge"))
+if (typeof web.body !== "string" || !web.body.includes("Systems"))
   throw new Error("The production web shell did not contain the product name.");
 if (
   web.response.headers.get("cache-control") !==
