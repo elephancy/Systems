@@ -5,15 +5,15 @@
   },
   "/lab": {
     "title": "Lab — Systems",
-    "description": "Build a topology and run repeatable failure tests."
+    "description": "Connect clients, services and databases in a topology. Run a workload, introduce a failure and compare latency and throughput with the baseline."
   },
   "/custom": {
     "title": "Create a scenario — Systems",
-    "description": "Define workload, incidents, and pass criteria."
+    "description": "Design a distributed systems exercise. Choose a workload, schedule incidents and set measurable pass criteria before testing the scenario in the lab."
   },
   "/interview": {
     "title": "Prepare an interview — Systems",
-    "description": "Prepare a candidate brief, private rubric, and repeatable scenario."
+    "description": "Prepare a system design interview with a candidate brief and a private scoring rubric. Use the same workload and incidents to compare design choices."
   },
   "/replay": {
     "title": "Replay a run — Systems",

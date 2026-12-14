@@ -62,55 +62,55 @@ const replayLabels: Record<LocalRunHistoryRecord["replayState"], string> = {
 };
 
 const metricRows: Array<{
-  key: keyof LocalRunHistoryMetrics;
+  field: keyof LocalRunHistoryMetrics;
   label: string;
   unit: string;
   lowerIsBetter: boolean;
 }> = [
   {
-    key: "p95LatencyMs",
+    field: "p95LatencyMs",
     label: "Worst p95 latency",
     unit: " ms",
     lowerIsBetter: true,
   },
   {
-    key: "availabilityPercent",
+    field: "availabilityPercent",
     label: "Average availability",
     unit: "%",
     lowerIsBetter: false,
   },
   {
-    key: "errorRatePercent",
+    field: "errorRatePercent",
     label: "Worst error rate",
     unit: "%",
     lowerIsBetter: true,
   },
   {
-    key: "monthlyCostEur",
+    field: "monthlyCostEur",
     label: "Modeled monthly cost",
     unit: " EUR",
     lowerIsBetter: true,
   },
   {
-    key: "dataLoss",
+    field: "dataLoss",
     label: "Modeled data loss",
     unit: "",
     lowerIsBetter: true,
   },
   {
-    key: "durabilityPercent",
+    field: "durabilityPercent",
     label: "Minimum durability",
     unit: "%",
     lowerIsBetter: false,
   },
   {
-    key: "recoveryTimeSeconds",
+    field: "recoveryTimeSeconds",
     label: "Worst recovery",
     unit: " s",
     lowerIsBetter: true,
   },
   {
-    key: "operationalComplexity",
+    field: "operationalComplexity",
     label: "Operational complexity",
     unit: "",
     lowerIsBetter: true,
@@ -685,31 +685,31 @@ export function RunHistoryPanel({ onReplay }: RunHistoryPanelProps) {
                       )}
                     </div>
                     {metricRows.map((metric) => (
-                      <div role="row" key={metric.key}>
+                      <div role="row" key={metric.field}>
                         <strong role="rowheader">{metric.label}</strong>
                         <span role="cell">
-                          {formatNumber(baseline.metrics![metric.key])}
+                          {formatNumber(baseline.metrics![metric.field])}
                           {metric.unit}
                         </span>
                         <span role="cell">
-                          {formatNumber(comparison.metrics![metric.key])}
+                          {formatNumber(comparison.metrics![metric.field])}
                           {metric.unit}
                         </span>
                         <b
                           role="cell"
                           className={deltaTone(
-                            compared.metricDeltas![metric.key],
+                            compared.metricDeltas![metric.field],
                             metric.lowerIsBetter,
                           )}
                         >
                           {signed(
-                            compared.metricDeltas![metric.key],
+                            compared.metricDeltas![metric.field],
                             metric.unit,
                           )}
                         </b>
                         <span role="cell">
                           {percentDelta(
-                            compared.metricPercentDeltas![metric.key],
+                            compared.metricPercentDeltas![metric.field],
                           )}
                         </span>
                       </div>

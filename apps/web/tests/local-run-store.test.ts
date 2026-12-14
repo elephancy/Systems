@@ -260,7 +260,7 @@ describe("local run store identity", () => {
         "participant",
         {
           id: sharedScenarioId,
-          hostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+          hostToken: "00000000-0000-4000-8000-000000000042",
           revealState: "hidden",
         },
       );
@@ -357,7 +357,7 @@ describe("local run store identity", () => {
 
   it("serializes reveal and collaboration mutations so responses cannot overwrite newer state", async () => {
     const sharedScenarioId = "4fa97132-f1f0-41b8-8657-4966154a2545";
-    const hostToken = "0e18d74a-4bef-4757-90e9-fc814b2ce77b";
+    const hostToken = "00000000-0000-4000-8000-000000000042";
     let releaseReveal!: (value: unknown) => void;
     let releaseCollaboration!: (value: unknown) => void;
     mocks.setSharedScenarioReveal.mockImplementationOnce(
@@ -525,7 +525,7 @@ describe("local run store identity", () => {
     useLabStore.setState({
       role: "interviewer",
       sharedScenarioId: "4fa97132-f1f0-41b8-8657-4966154a2545",
-      sharedHostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+      sharedHostToken: "00000000-0000-4000-8000-000000000042",
     });
     sessionStorage.setItem(
       "systemforge:session",

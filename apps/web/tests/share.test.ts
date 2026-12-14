@@ -254,7 +254,7 @@ describe("browser sharing and fallback", () => {
       "systemforge:session",
       JSON.stringify({
         id: "4fa97132-f1f0-41b8-8657-4966154a2545",
-        hostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+        hostToken: "00000000-0000-4000-8000-000000000042",
         role: "interviewer",
         revealState: "hidden",
       }),
@@ -265,7 +265,7 @@ describe("browser sharing and fallback", () => {
 
     expect(useLabStore.getState()).toMatchObject({
       role: "interviewer",
-      sharedHostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+      sharedHostToken: "00000000-0000-4000-8000-000000000042",
     });
     expect(useLabStore.getState().scenario.interview?.interviewerBrief).toBe(
       "Require regional durability.",
@@ -396,7 +396,7 @@ describe("browser sharing and fallback", () => {
     );
     vi.stubGlobal("fetch", fetchMock);
 
-    const hostToken = "0e18d74a-4bef-4757-90e9-fc814b2ce77b";
+    const hostToken = "00000000-0000-4000-8000-000000000042";
     await fetchSharedScenario("scenario-id", hostToken);
 
     expect(fetchMock).toHaveBeenCalledWith(
@@ -435,7 +435,7 @@ describe("browser sharing and fallback", () => {
     await expect(
       setSharedScenarioReveal(
         shared.id,
-        "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+        "00000000-0000-4000-8000-000000000042",
         true,
       ),
     ).resolves.toEqual(shared);
@@ -443,7 +443,7 @@ describe("browser sharing and fallback", () => {
       updateInterviewCollaboration(
         shared.id,
         { interviewerNotes: "Private notes" },
-        "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+        "00000000-0000-4000-8000-000000000042",
       ),
     ).resolves.toEqual(shared);
 
@@ -461,7 +461,7 @@ describe("browser sharing and fallback", () => {
       expect.objectContaining({
         method: "PATCH",
         headers: expect.objectContaining({
-          authorization: "Bearer 0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+          authorization: "Bearer 00000000-0000-4000-8000-000000000042",
         }),
         body: JSON.stringify({ revealed: true }),
       }),
@@ -472,7 +472,7 @@ describe("browser sharing and fallback", () => {
       expect.objectContaining({
         method: "PATCH",
         headers: expect.objectContaining({
-          authorization: "Bearer 0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+          authorization: "Bearer 00000000-0000-4000-8000-000000000042",
         }),
         body: JSON.stringify({ interviewerNotes: "Private notes" }),
       }),

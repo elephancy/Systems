@@ -40,6 +40,18 @@ function render(page, pathname, indexable) {
   const canonical = pathname
     ? `\n    <link rel="canonical" href="https://systems.elfeel.me${escape(pathname)}" />`
     : "";
+  if (indexable) {
+    // Provide a working route directory before the interactive lab mounts.
+    const links = Object.entries(metadata).map(
+      ([path, entry]) =>
+        `<a href="${escape(path)}">${escape(entry.title.split(" — ")[0])}</a>`,
+    );
+    const heading = escape(page.title.split(" — ")[0]);
+    replace(
+      /<div id="root"><\/div>/g,
+      `<div id="root"><main><h1>${heading}</h1><p>${escape(page.description)}</p><nav aria-label="Systems tools">${links.join(" · ")}</nav><noscript>Enable JavaScript to run simulations in your browser.</noscript></main></div>`,
+    );
+  }
   return html.replace(
     "</head>",
     `    <meta name="robots" content="${indexable ? "index,follow" : "noindex,follow"}" />${canonical}\n  </head>`,

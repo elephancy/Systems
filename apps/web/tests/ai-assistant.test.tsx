@@ -221,7 +221,7 @@ describe("optional AI assistant panels", () => {
       canonicalRunDigest: "sha256:deterministic",
       role: "interviewer",
       sharedScenarioId: "14a16318-e263-4d63-9da9-a32e96e35a5c",
-      sharedHostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+      sharedHostToken: "00000000-0000-4000-8000-000000000042",
     });
 
     render(<RunAiDebriefPanel />);
@@ -233,7 +233,7 @@ describe("optional AI assistant panels", () => {
     expect(await screen.findByText("99.9%")).toBeTruthy();
     expect(mocks.debriefCanonicalRunWithAi).toHaveBeenCalledWith(
       { runId: "da9e2e66-d41d-46ee-9f96-94ab7a153830" },
-      "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+      "00000000-0000-4000-8000-000000000042",
       expect.any(AbortSignal),
     );
   });
