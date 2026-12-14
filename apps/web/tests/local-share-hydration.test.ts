@@ -155,7 +155,7 @@ describe("local share hydration privacy", () => {
       solverState: "complete",
       solverExecution: "local",
       sharedScenarioId: "4fa97132-f1f0-41b8-8657-4966154a2545",
-      sharedHostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+      sharedHostToken: "00000000-0000-4000-8000-000000000042",
       revealState: "revealed",
     });
     sessionStorage.setItem(
@@ -199,7 +199,7 @@ describe("local share hydration privacy", () => {
       scenario: privateScenario,
       role: "interviewer",
       sharedScenarioId: "4fa97132-f1f0-41b8-8657-4966154a2545",
-      sharedHostToken: "0e18d74a-4bef-4757-90e9-fc814b2ce77b",
+      sharedHostToken: "00000000-0000-4000-8000-000000000042",
     });
     mocks.decodeLocalShareInWorker.mockResolvedValue(null);
     window.history.replaceState({}, "", "/lab#share=");
